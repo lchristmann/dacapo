@@ -1,0 +1,19 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Never publish: signing material and personal music data
+keystore.properties
+*.jks
+*.keystore
+*.dacapo.json
+!docs/demo.dacapo.json

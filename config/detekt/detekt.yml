@@ -1,0 +1,37 @@
+# Only the deviations from detekt's defaults. Formatting is ktlint's job (via Spotless).
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    # Colours, fonts and composition locals are written like the types they stand for.
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+  MatchingDeclarationName:
+    # Files are named after their subject, which often is a function next to its small types.
+    active: false
+
+style:
+  MagicNumber:
+    # Drawing code and layouts are made of numbers; naming each dp would hide more than it explains.
+    active: false
+  ReturnCount:
+    max: 3
+
+Compose:
+  CompositionLocalAllowlist:
+    allowedCompositionLocals: [LocalWorld]
+  ModifierMissing:
+    # Screens fill the display, there is nothing for a caller to modify.
+    active: false
+  ViewModelForwarding:
+    # One app-wide view model is handed down explicitly; the alternative is a dozen callbacks per screen.
+    active: false
