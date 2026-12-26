@@ -1,0 +1,278 @@
+{
+  "format": "dacapo-backup",
+  "version": 1,
+  "exportedAt": "2026-12-26T12:00:00Z",
+  "instruments": [
+    {
+      "name": "Piano",
+      "style": "keys",
+      "collections": [
+        {
+          "name": "Classical",
+          "pieces": [
+            {
+              "id": 1,
+              "title": "Gymnopédie No. 1",
+              "artist": "Erik Satie",
+              "status": "playable",
+              "difficulty": "easy",
+              "notes": "",
+              "links": [
+                {
+                  "url": "https://musescore.com/demo"
+                },
+                {
+                  "url": "https://www.youtube.com/watch?v=demo"
+                }
+              ],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": [
+                {
+                  "at": "2026-12-21T17:00:00Z",
+                  "seconds": 1500
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "title": "Clair de Lune",
+              "artist": "Claude Debussy",
+              "status": "learning",
+              "difficulty": "hard",
+              "notes": "",
+              "links": [
+                {
+                  "url": "https://musescore.com/demo"
+                }
+              ],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": [
+                {
+                  "at": "2026-12-22T18:00:00Z",
+                  "seconds": 2400
+                },
+                {
+                  "at": "2026-12-24T18:00:00Z",
+                  "seconds": 900
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "title": "Für Elise",
+              "artist": "Ludwig van Beethoven",
+              "status": "playable",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 4,
+              "title": "Prelude in C major",
+              "artist": "Johann Sebastian Bach",
+              "status": "playable",
+              "difficulty": "easy",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 5,
+              "title": "Nocturne Op. 9 No. 2",
+              "artist": "Frédéric Chopin",
+              "status": "wished",
+              "difficulty": "hard",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 6,
+              "title": "Träumerei",
+              "artist": "Robert Schumann",
+              "status": "learning",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            }
+          ]
+        },
+        {
+          "name": "Christmas",
+          "pieces": [
+            {
+              "id": 7,
+              "title": "Silent Night",
+              "artist": "Franz Xaver Gruber",
+              "status": "playable",
+              "difficulty": "easy",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Guitar",
+      "style": "strings",
+      "collections": [
+        {
+          "name": "Campfire",
+          "pieces": [
+            {
+              "id": 8,
+              "title": "House of the Rising Sun",
+              "artist": "Traditional",
+              "status": "learning",
+              "difficulty": "medium",
+              "notes": "capo: 2\nverse: Am, C, D, F, Am, C, E, E7\nturnaround: Am, E -> Am, E7\nLet the low strings ring.",
+              "links": [
+                {
+                  "url": "https://www.youtube.com/watch?v=demo"
+                }
+              ],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": [
+                {
+                  "at": "2026-12-23T19:00:00Z",
+                  "seconds": 4000
+                }
+              ]
+            },
+            {
+              "id": 9,
+              "title": "Scarborough Fair",
+              "artist": "Traditional",
+              "status": "playable",
+              "difficulty": "easy",
+              "notes": "capo: 7\nverse: Am, G, Am, C, Am, D, Am",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 10,
+              "title": "Greensleeves",
+              "artist": "Traditional",
+              "status": "wished",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            }
+          ]
+        },
+        {
+          "name": "Fingerstyle",
+          "pieces": [
+            {
+              "id": 11,
+              "title": "Romance",
+              "artist": "Anonymous",
+              "status": "learning",
+              "difficulty": "hard",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 12,
+              "title": "Lágrima",
+              "artist": "Francisco Tárrega",
+              "status": "playable",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Voice",
+      "style": "voice",
+      "collections": [
+        {
+          "name": "Folk",
+          "pieces": [
+            {
+              "id": 13,
+              "title": "Danny Boy",
+              "artist": "Traditional",
+              "status": "playable",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 14,
+              "title": "Shenandoah",
+              "artist": "Traditional",
+              "status": "learning",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 15,
+              "title": "Wayfaring Stranger",
+              "artist": "Traditional",
+              "status": "wished",
+              "difficulty": "medium",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            },
+            {
+              "id": 16,
+              "title": "Amazing Grace",
+              "artist": "John Newton",
+              "status": "playable",
+              "difficulty": "easy",
+              "notes": "",
+              "links": [],
+              "addedAt": "2026-06-01T12:00:00Z",
+              "sessions": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "setlists": [
+    {
+      "name": "Campfire",
+      "pieces": [
+        8,
+        9,
+        14
+      ]
+    },
+    {
+      "name": "Living room",
+      "pieces": [
+        1,
+        3,
+        4
+      ]
+    }
+  ]
+}
