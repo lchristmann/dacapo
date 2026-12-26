@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Three independent jobs, so that a red build says at a glance what is wrong and nothing waits for anything else.
+  analyse:
+    name: Lint and static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --continue spotlessCheck detekt lintDebug
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: analysis-reports
+          path: app/build/reports
+
+  test:
+    name: Tests and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew koverVerifyDebug koverLogDebug koverHtmlReportDebug
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-reports
+          path: app/build/reports
+
+  build:
+    name: Release build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      # Unsigned: the signing key stays off GitHub. This proves that the minified build works out.
+      - run: ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dacapo-unsigned-apk
+          path: app/build/outputs/apk/release/*.apk
