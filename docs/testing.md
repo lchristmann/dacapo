@@ -10,9 +10,9 @@ Tests here exist to notice when something a musician relies on breaks. They run 
 
 | Subject | Kind | Examples |
 |---------|------|----------|
-| `domain` | Plain unit tests | Which piece is suggested; what counts as a chord. Every guitar grip is checked to sound like its chord |
-| `data` | Repository on a real in-memory Room database | Order after moving, cascading deletes, a backup's round trip, a failing restore that changes nothing |
-| `ui` logic | Unit tests | Form validation, durations, reading and writing files |
+| `domain` | Plain unit tests | What a search finds; what counts as a chord. Every guitar grip is checked to sound like its chord |
+| `data` | Repository on a real in-memory Room database | Order after moving, cascading deletes, a backup's round trip, a failing restore that changes nothing; updating a database of an older version |
+| `ui` logic | Unit tests | Form validation, reading and writing files |
 | The app | `AppJourneyTest`: Compose UI on the real repository | From the empty app to the first piece; practising; sharing a link; building a setlist |
 
 There are no mocks. The only stand-ins are a fixed clock and an in-memory database.
@@ -24,11 +24,12 @@ Robolectric does not execute.
 
 Before a release, on a device or emulator, with the signed and minified APK:
 
-1. Restore a backup through the file picker, save it again, compare.
-2. Drag a piece into another collection.
-3. Share a link from a browser and attach it to a piece.
-4. Start practising, rotate, open a link, come back: the clock has kept running.
-5. Look at every world in light and dark, in German, and with the largest font.
+1. Install it over the previous release: everything is still there.
+2. Restore a backup through the file picker, save it again, compare.
+3. Drag a piece into another collection.
+4. Share a link from a browser and attach it to a piece.
+5. Start practising, rotate, open a link, come back: the same piece is still there.
+6. Look at every world in light and dark, in German, and with the largest font.
 
 ## Pitfalls
 

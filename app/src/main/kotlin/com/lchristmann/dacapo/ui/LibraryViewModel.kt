@@ -8,8 +8,6 @@ import com.lchristmann.dacapo.domain.Library
 import com.lchristmann.dacapo.domain.Piece
 import com.lchristmann.dacapo.domain.PieceLink
 import com.lchristmann.dacapo.domain.Status
-import com.lchristmann.dacapo.domain.Today
-import java.time.Clock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,15 +18,9 @@ import kotlinx.coroutines.launch
  * One snapshot to read from and one function per user action, shared by all screens. Changes run in [writes], which
  * outlives the screen: attaching a shared link closes the activity right away and must be saved nevertheless.
  */
-class LibraryViewModel(
-    private val repository: LibraryRepository,
-    private val clock: Clock,
-    private val writes: CoroutineScope
-) : ViewModel() {
+class LibraryViewModel(private val repository: LibraryRepository, private val writes: CoroutineScope) : ViewModel() {
     /** `null` until the database has answered for the first time. */
     val library: StateFlow<Library?> = repository.library.stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
-    fun today(library: Library): Today = Today.plan(library, clock.instant(), clock.zone)
 
     /** New instruments start with one collection, so that a piece can be added straight away. */
     fun createInstrument(name: String, style: InstrumentStyle, firstCollection: String) = launch {
@@ -62,10 +54,6 @@ class LibraryViewModel(
     fun arrangePieces(arrangement: Map<Long, List<Long>>) = launch { repository.arrangePieces(arrangement) }
 
     fun addLink(pieceId: Long, url: String) = launch { repository.addLink(pieceId, PieceLink(url)) }
-
-    fun logPractice(pieceId: Long, seconds: Long) = launch { repository.logPractice(pieceId, seconds) }
-
-    fun deleteSession(id: Long) = launch { repository.deleteSession(id) }
 
     fun addSetlist(name: String) = launch { repository.addSetlist(name.trim()) }
 

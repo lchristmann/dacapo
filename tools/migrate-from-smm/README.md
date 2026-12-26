@@ -17,6 +17,5 @@ run `docker exec` there, and Python 3 on your machine. Then copy the file to the
 | Status playable, practicing, unplayable | Can play it, learning, on the list |
 | Sheet music, lyrics and tutorial link | Links; the kind follows from the address, and from the old field for unknown addresses |
 | Notes | The same text, chords in it get drawn |
-| Created at | Added at |
 
-Passwords, e-mail addresses and other users' data are not exported.
+Dates, passwords, e-mail addresses and other users' data are not exported.

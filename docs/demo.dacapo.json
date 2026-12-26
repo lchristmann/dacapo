@@ -1,6 +1,6 @@
 {
   "format": "dacapo-backup",
-  "version": 1,
+  "version": 2,
   "exportedAt": "2026-12-26T12:00:00Z",
   "instruments": [
     {
@@ -24,13 +24,6 @@
                 {
                   "url": "https://www.youtube.com/watch?v=demo"
                 }
-              ],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": [
-                {
-                  "at": "2026-12-21T17:00:00Z",
-                  "seconds": 1500
-                }
               ]
             },
             {
@@ -44,17 +37,6 @@
                 {
                   "url": "https://musescore.com/demo"
                 }
-              ],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": [
-                {
-                  "at": "2026-12-22T18:00:00Z",
-                  "seconds": 2400
-                },
-                {
-                  "at": "2026-12-24T18:00:00Z",
-                  "seconds": 900
-                }
               ]
             },
             {
@@ -64,9 +46,7 @@
               "status": "playable",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 4,
@@ -75,9 +55,7 @@
               "status": "playable",
               "difficulty": "easy",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 5,
@@ -86,9 +64,7 @@
               "status": "wished",
               "difficulty": "hard",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 6,
@@ -97,9 +73,7 @@
               "status": "learning",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             }
           ]
         },
@@ -113,9 +87,7 @@
               "status": "playable",
               "difficulty": "easy",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             }
           ]
         }
@@ -139,13 +111,6 @@
                 {
                   "url": "https://www.youtube.com/watch?v=demo"
                 }
-              ],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": [
-                {
-                  "at": "2026-12-23T19:00:00Z",
-                  "seconds": 4000
-                }
               ]
             },
             {
@@ -155,9 +120,7 @@
               "status": "playable",
               "difficulty": "easy",
               "notes": "capo: 7\nverse: Am, G, Am, C, Am, D, Am",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 10,
@@ -166,9 +129,7 @@
               "status": "wished",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             }
           ]
         },
@@ -182,9 +143,7 @@
               "status": "learning",
               "difficulty": "hard",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 12,
@@ -193,9 +152,7 @@
               "status": "playable",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             }
           ]
         }
@@ -215,9 +172,7 @@
               "status": "playable",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 14,
@@ -226,9 +181,7 @@
               "status": "learning",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 15,
@@ -237,9 +190,7 @@
               "status": "wished",
               "difficulty": "medium",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             },
             {
               "id": 16,
@@ -248,9 +199,7 @@
               "status": "playable",
               "difficulty": "easy",
               "notes": "",
-              "links": [],
-              "addedAt": "2026-06-01T12:00:00Z",
-              "sessions": []
+              "links": []
             }
           ]
         }

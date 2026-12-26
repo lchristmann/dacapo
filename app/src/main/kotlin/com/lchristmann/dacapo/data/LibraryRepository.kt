@@ -7,11 +7,9 @@ import com.lchristmann.dacapo.domain.Library
 import com.lchristmann.dacapo.domain.Piece
 import com.lchristmann.dacapo.domain.PieceCollection
 import com.lchristmann.dacapo.domain.PieceLink
-import com.lchristmann.dacapo.domain.PracticeSession
 import com.lchristmann.dacapo.domain.Setlist
 import com.lchristmann.dacapo.domain.Status
 import java.time.Clock
-import java.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -21,10 +19,9 @@ class LibraryRepository(private val database: DacapoDatabase, private val clock:
     private val dao = database.dao()
 
     private val pieces: Flow<List<Piece>> =
-        combine(dao.pieces(), dao.links(), dao.sessions()) { pieces, links, sessions ->
+        combine(dao.pieces(), dao.links()) { pieces, links ->
             val linksByPiece = links.groupBy { it.pieceId }
-            val sessionsByPiece = sessions.groupBy { it.pieceId }
-            pieces.map { it.toDomain(linksByPiece[it.id].orEmpty(), sessionsByPiece[it.id].orEmpty()) }
+            pieces.map { it.toDomain(linksByPiece[it.id].orEmpty()) }
         }
 
     private val instruments: Flow<List<Instrument>> =
@@ -66,7 +63,7 @@ class LibraryRepository(private val database: DacapoDatabase, private val clock:
     /** Inserts a piece with id 0, updates any other. A piece that changes collection goes to the end of the new one. */
     suspend fun savePiece(piece: Piece): Long = database.withTransaction {
         val id = if (piece.id == 0L) {
-            dao.insert(piece.toEntity(dao.nextPiecePosition(piece.collectionId), clock.instant()))
+            dao.insert(piece.toEntity(dao.nextPiecePosition(piece.collectionId)))
         } else {
             with(piece) { dao.updatePiece(id, title, artist, arranger, status, difficulty, notes) }
             if (dao.collectionOf(piece.id) != piece.collectionId) {
@@ -94,11 +91,6 @@ class LibraryRepository(private val database: DacapoDatabase, private val clock:
             pieceIds.forEachIndexed { position, id -> dao.placePiece(id, collectionId, position) }
         }
     }
-
-    suspend fun logPractice(pieceId: Long, seconds: Long): Long =
-        dao.insert(SessionEntity(0, pieceId, clock.instant(), seconds))
-
-    suspend fun deleteSession(id: Long) = dao.deleteSession(id)
 
     suspend fun addSetlist(name: String): Long =
         database.withTransaction { dao.insert(SetlistEntity(0, name, dao.nextSetlistPosition())) }
@@ -132,10 +124,9 @@ class LibraryRepository(private val database: DacapoDatabase, private val clock:
                 val collectionId = dao.insert(CollectionEntity(0, instrumentId, collection.name, position))
                 collection.pieces.forEachIndexed { place, saved ->
                     val piece = saved.toDomain(collectionId)
-                    val id = dao.insert(piece.toEntity(place, piece.addedAt))
+                    val id = dao.insert(piece.toEntity(place))
                     newIds[saved.id] = id
                     dao.insertLinks(piece.links.toEntities(id))
-                    piece.sessions.forEach { dao.insert(SessionEntity(0, id, it.at, it.seconds)) }
                 }
             }
         }
@@ -153,7 +144,7 @@ class LibraryRepository(private val database: DacapoDatabase, private val clock:
         database.withTransaction { ids.forEachIndexed { position, id -> place(id, position) } }
 }
 
-private fun PieceEntity.toDomain(links: List<LinkEntity>, sessions: List<SessionEntity>) = Piece(
+private fun PieceEntity.toDomain(links: List<LinkEntity>) = Piece(
     id = id,
     collectionId = collectionId,
     title = title,
@@ -162,13 +153,11 @@ private fun PieceEntity.toDomain(links: List<LinkEntity>, sessions: List<Session
     status = status,
     difficulty = difficulty,
     notes = notes,
-    links = links.map { PieceLink(it.url, it.kind) },
-    addedAt = addedAt,
-    sessions = sessions.map { PracticeSession(it.id, it.pieceId, it.at, it.seconds) }
+    links = links.map { PieceLink(it.url, it.kind) }
 )
 
-private fun Piece.toEntity(position: Int, addedAt: Instant) =
-    PieceEntity(id, collectionId, title, artist, arranger, status, difficulty, notes, position, addedAt)
+private fun Piece.toEntity(position: Int) =
+    PieceEntity(id, collectionId, title, artist, arranger, status, difficulty, notes, position)
 
 private fun List<PieceLink>.toEntities(pieceId: Long) =
     mapIndexed { position, link -> LinkEntity(0, pieceId, link.url, link.kind, position) }

@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -34,7 +33,6 @@ import androidx.navigation3.runtime.NavKey
 import com.lchristmann.dacapo.R
 import com.lchristmann.dacapo.domain.Library
 import com.lchristmann.dacapo.domain.PieceLink
-import com.lchristmann.dacapo.domain.PracticeSession
 import com.lchristmann.dacapo.domain.hostOf
 import com.lchristmann.dacapo.ui.EditPieceKey
 import com.lchristmann.dacapo.ui.LibraryViewModel
@@ -46,12 +44,8 @@ import com.lchristmann.dacapo.ui.components.SectionTitle
 import com.lchristmann.dacapo.ui.components.StatusChoice
 import com.lchristmann.dacapo.ui.components.TopActions
 import com.lchristmann.dacapo.ui.components.label
-import com.lchristmann.dacapo.ui.components.lastPractised
 import com.lchristmann.dacapo.ui.theme.LocalWorld
 import com.lchristmann.dacapo.ui.theme.WorldScreen
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 @Composable
 fun PieceScreen(
@@ -103,16 +97,12 @@ fun PieceScreen(
                     )
                 }
                 StatusChoice(piece.status, { viewModel.setStatus(piece.id, it) })
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ open(PracticeKey(listOf(piece.id))) }) {
-                        Icon(Icons.Play, null)
-                        Text(stringResource(R.string.today_practise))
-                    }
-                    TextButton({ viewModel.logPractice(piece.id, 0) }) { Text(stringResource(R.string.piece_played)) }
+                Button({ open(PracticeKey(listOf(piece.id))) }) {
+                    Icon(Icons.Play, null)
+                    Text(stringResource(R.string.today_practise))
                 }
                 if (piece.links.isNotEmpty()) Links(piece.links)
                 NoteSheetView(piece.notes, placed.instrument.style)
-                History(piece.sessions, lastPractised(piece), viewModel::deleteSession)
                 val setlists = library.setlistsWith(piece.id)
                 if (setlists.isNotEmpty()) {
                     Column {
@@ -156,30 +146,5 @@ private fun UriHandler.openSafely(url: String, context: Context) {
         openUri(url)
     } catch (_: IllegalArgumentException) {
         Toast.makeText(context, R.string.link_no_app, Toast.LENGTH_SHORT).show()
-    }
-}
-
-private const val SHOWN_SESSIONS = 5
-
-@Composable
-private fun History(sessions: List<PracticeSession>, last: String, onDelete: (Long) -> Unit) {
-    val world = LocalWorld.current
-    val format = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withZone(ZoneId.systemDefault())
-    Column {
-        SectionTitle(stringResource(R.string.piece_history))
-        if (sessions.isEmpty()) {
-            Text(last, color = world.muted)
-            return@Column
-        }
-        val times = pluralStringResource(R.plurals.practised_times, sessions.size, sessions.size)
-        val minutes = sessions.sumOf { it.seconds } / 60
-        Text(if (minutes > 0) "$times, $minutes min" else times, color = world.muted)
-        sessions.take(SHOWN_SESSIONS).forEach { session ->
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                val length = if (session.seconds >= 60) ", ${session.seconds / 60} min" else ""
-                Text(format.format(session.at) + length, Modifier.weight(1f))
-                IconAction(Icons.Close, R.string.remove, { onDelete(session.id) })
-            }
-        }
     }
 }

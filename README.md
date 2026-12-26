@@ -37,13 +37,13 @@ top. That the word also contains the guitarist's *capo* is a happy accident.
 
 ## What it does
 
-- **Today** answers "what should I play now?" with one piece: the one you are learning that has waited longest. Below it
-  are the pieces you can play but have not touched for a month.
+- **Today** answers "what should I play now?" with one of the pieces you are learning, in the order you gave them. The others
+  are below it, and "Something else" walks through them.
 - **Instruments** each have a world of their own. Piano pieces are the keys of a keyboard, guitar pieces are strings with a
   finger that moves up the neck as you get better, songs are recordings that light up. Swipe from one to the next.
 - **Notes become a chord sheet.** Write `capo: 4` and `verse: Em, D/F#, C` as you would on paper, and get a capo badge, the
   progression in large type and the grips: on six strings for a guitar, on keys for a piano.
-- **Practice mode** shows the piece and a clock, keeps the display on, and writes down that you played.
+- **Practice mode** shows the piece and nothing else, and keeps the display on. It measures and records nothing.
 - **Setlists** are programmes for an occasion that can be played through from first to last.
 - **Share a link** from YouTube, MuseScore or a browser and it lands at the right piece. What kind of link it is, the app
   sees for itself.
@@ -60,11 +60,13 @@ English and German, light and dark.
 | Instrument → collection → piece, one page load each | All collections of an instrument on one page, search everywhere |
 | Three fixed link fields; tabs ended up under "lyrics" | Any number of links, their kind recognised by address |
 | Chords as plain text in the notes | The same text, drawn as chords |
-| A status, but no memory of practising | A practice log, and suggestions that follow from it |
+| A status to look up | What you are learning greets you when you open the app |
 | Drag to sort within a collection, elsewhere to move | One gesture sorts and moves |
 | A server to run and a login | An app |
 
 Not carried over on purpose: several users, and with them accounts and roles. A phone has one owner.
+
+Left out on purpose as well: any tracking of when, how often or how long you practise.
 
 ## Tech stack
 
@@ -92,7 +94,7 @@ flowchart LR
     end
     subgraph domain [domain: plain Kotlin]
         Library[(Library<br>snapshot)]
-        Logic[Today, Search,<br>Chords, Arrangement]
+        Logic[Search, Chords,<br>Arrangement]
     end
     subgraph data [data]
         Repo[LibraryRepository]
@@ -135,7 +137,6 @@ erDiagram
         text difficulty "EASY, MEDIUM, HARD"
         text notes
         integer position
-        integer addedAt "epoch milliseconds"
     }
     links {
         integer id PK
@@ -143,12 +144,6 @@ erDiagram
         text url
         text kind "SHEET, TABS, LYRICS, VIDEO, OTHER"
         integer position
-    }
-    practice_sessions {
-        integer id PK
-        integer pieceId FK
-        integer at "epoch milliseconds"
-        integer seconds
     }
     setlists {
         integer id PK
@@ -163,7 +158,6 @@ erDiagram
     instruments ||--o{ collections : "instrumentId"
     collections ||--o{ pieces : "collectionId"
     pieces ||--o{ links : "pieceId"
-    pieces ||--o{ practice_sessions : "pieceId"
     setlists ||--o{ setlist_pieces : "setlistId"
     pieces ||--o{ setlist_pieces : "pieceId"
 ```

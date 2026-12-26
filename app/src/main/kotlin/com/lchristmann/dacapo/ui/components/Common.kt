@@ -26,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -36,14 +35,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lchristmann.dacapo.R
-import com.lchristmann.dacapo.domain.Piece
 import com.lchristmann.dacapo.domain.PlacedPiece
 import com.lchristmann.dacapo.domain.Status
 import com.lchristmann.dacapo.ui.theme.LocalWorld
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
 
 @Composable
 fun IconAction(icon: ImageVector, label: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -146,7 +140,6 @@ fun PlainPieceRow(
     placed: PlacedPiece,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    detail: String = placed.piece.artist.ifEmpty { placed.collection.name },
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
     val world = LocalWorld.current
@@ -159,7 +152,7 @@ fun PlainPieceRow(
         Column(Modifier.weight(1f)) {
             Text(placed.piece.title, style = MaterialTheme.typography.titleMedium)
             Text(
-                "$detail · ${placed.instrument.name}",
+                "${placed.piece.artist.ifEmpty { placed.collection.name }} · ${placed.instrument.name}",
                 style = MaterialTheme.typography.bodySmall,
                 color = world.muted,
                 maxLines = 1,
@@ -198,19 +191,3 @@ fun ConfirmDialog(title: String, text: String?, action: String, onConfirm: () ->
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } }
     )
 }
-
-@Composable
-fun lastPractised(piece: Piece): String {
-    val zone = ZoneId.systemDefault()
-    val days = piece.lastPractised?.let { daysBetween(it, LocalDate.now(zone), zone) }
-    return when (days) {
-        null -> stringResource(R.string.last_never)
-        0 -> stringResource(R.string.last_today)
-        1 -> stringResource(R.string.last_yesterday)
-        else -> pluralStringResource(R.plurals.last_days, days, days)
-    }
-}
-
-/** Calendar days, so that last night is "yesterday" even if it is only nine hours ago. */
-internal fun daysBetween(then: Instant, today: LocalDate, zone: ZoneId): Int =
-    ChronoUnit.DAYS.between(then.atZone(zone).toLocalDate(), today).toInt().coerceAtLeast(0)

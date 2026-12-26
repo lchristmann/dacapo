@@ -34,6 +34,17 @@ class LibraryTest {
     }
 
     @Test
+    fun `only pieces being learned are offered, in the order of the library`() {
+        val library = libraryOf(
+            piece(3, status = Status.LEARNING),
+            piece(1, status = Status.PLAYABLE),
+            piece(2, status = Status.LEARNING),
+            piece(4)
+        )
+        assertEquals(listOf(3L, 2L), library.learning.map { it.piece.id })
+    }
+
+    @Test
     fun `guesses the style of an instrument in both languages`() {
         val expected = mapOf(
             "Piano" to InstrumentStyle.KEYS,

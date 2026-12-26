@@ -1,6 +1,5 @@
 package com.lchristmann.dacapo.domain
 
-import java.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -60,8 +59,6 @@ enum class Difficulty {
 
 data class PieceLink(val url: String, val kind: LinkKind = LinkKind.guess(url))
 
-data class PracticeSession(val id: Long, val pieceId: Long, val at: Instant, val seconds: Long)
-
 data class Piece(
     val id: Long,
     val collectionId: Long,
@@ -71,13 +68,8 @@ data class Piece(
     val status: Status = Status.WISHED,
     val difficulty: Difficulty = Difficulty.MEDIUM,
     val notes: String = "",
-    val links: List<PieceLink> = emptyList(),
-    val addedAt: Instant = Instant.EPOCH,
-    /** Newest first. */
-    val sessions: List<PracticeSession> = emptyList()
-) {
-    val lastPractised: Instant? get() = sessions.firstOrNull()?.at
-}
+    val links: List<PieceLink> = emptyList()
+)
 
 data class PieceCollection(val id: Long, val name: String, val pieces: List<Piece> = emptyList())
 
@@ -107,6 +99,9 @@ data class Library(val instruments: List<Instrument> = emptyList(), val setlists
             }
         }
     }
+
+    /** What Today offers, in the order the user gave the pieces. */
+    val learning: List<PlacedPiece> get() = placed.filter { it.piece.status == Status.LEARNING }
 
     private val byId by lazy { placed.associateBy { it.piece.id } }
 

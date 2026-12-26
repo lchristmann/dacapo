@@ -1,42 +1,39 @@
 package com.lchristmann.dacapo.data
 
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
+import androidx.room.DeleteColumn
+import androidx.room.DeleteTable
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverter
-import androidx.room.TypeConverters
+import androidx.room.migration.AutoMigrationSpec
 import com.lchristmann.dacapo.domain.Difficulty
 import com.lchristmann.dacapo.domain.InstrumentStyle
 import com.lchristmann.dacapo.domain.Status
-import java.time.Instant
 import kotlinx.coroutines.flow.Flow
 
 @Database(
-    version = 1,
+    version = 2,
     entities = [
         InstrumentEntity::class,
         CollectionEntity::class,
         PieceEntity::class,
         LinkEntity::class,
-        SessionEntity::class,
         SetlistEntity::class,
         SetlistPieceEntity::class
-    ]
+    ],
+    autoMigrations = [AutoMigration(1, 2, ForgetPractice::class)]
 )
-@TypeConverters(Converters::class)
 abstract class DacapoDatabase : RoomDatabase() {
     abstract fun dao(): LibraryDao
 }
 
-class Converters {
-    @TypeConverter
-    fun toInstant(millis: Long): Instant = Instant.ofEpochMilli(millis)
-
-    @TypeConverter
-    fun toMillis(instant: Instant): Long = instant.toEpochMilli()
-}
+/** Dacapo 1.0 logged when and how long a piece was practised. The log and the dates are deleted for good. */
+@DeleteTable(tableName = "practice_sessions")
+@DeleteColumn(tableName = "pieces", columnName = "addedAt")
+class ForgetPractice : AutoMigrationSpec
 
 @Dao
 interface LibraryDao {
@@ -51,9 +48,6 @@ interface LibraryDao {
 
     @Query("SELECT * FROM links ORDER BY position, id")
     fun links(): Flow<List<LinkEntity>>
-
-    @Query("SELECT * FROM practice_sessions ORDER BY at DESC, id DESC")
-    fun sessions(): Flow<List<SessionEntity>>
 
     @Query("SELECT * FROM setlists ORDER BY position, id")
     fun setlists(): Flow<List<SetlistEntity>>
@@ -72,9 +66,6 @@ interface LibraryDao {
 
     @Insert
     suspend fun insertLinks(links: List<LinkEntity>)
-
-    @Insert
-    suspend fun insert(session: SessionEntity): Long
 
     @Insert
     suspend fun insert(setlist: SetlistEntity): Long
@@ -149,9 +140,6 @@ interface LibraryDao {
 
     @Query("DELETE FROM links WHERE pieceId = :pieceId")
     suspend fun deleteLinksOf(pieceId: Long)
-
-    @Query("DELETE FROM practice_sessions WHERE id = :id")
-    suspend fun deleteSession(id: Long)
 
     @Query("DELETE FROM setlists WHERE id = :id")
     suspend fun deleteSetlist(id: Long)

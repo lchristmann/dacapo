@@ -26,13 +26,13 @@ the packages are small, and module boundaries would cost more than they protect.
 
 ## One snapshot
 
-`LibraryRepository.library` is a `Flow<Library>` that joins all seven tables into one immutable object: instruments with
-their collections, pieces, links and practice sessions, plus the setlists. There is no query per screen. Instead, screens
+`LibraryRepository.library` is a `Flow<Library>` that joins all six tables into one immutable object: instruments with
+their collections, pieces and links, plus the setlists. There is no query per screen. Instead, screens
 call plain functions on the snapshot:
 
 | Function | Used by |
 |----------|---------|
-| `Today.plan(library, now, zone)` | Today: suggestions, rusty pieces, minutes per weekday |
+| `library.learning` | Today |
 | `library.search(filter)` | Search, attaching a shared link |
 | `instrument.rows(collapsed)` and `rows.arrangement(collapsed)` | An instrument's page, and reading back the order after dragging |
 | `NoteSheet.parse(notes)`, `GuitarShape.of(chord)` | Chord sheets |
@@ -69,16 +69,16 @@ instrument's page are drawn in `components/PieceRow.kt`, one composable per styl
 | The library | Room |
 | Back stack, selected tab, collapsed collections, search text | Saved instance state |
 | A half-filled form | `PieceDraft`, serialised into saved instance state |
-| A running practice session | Only its start time. The clock is right after rotation, a detour to a video or a killed process |
+| Position while playing through a setlist | Saved instance state |
 
 ## Where do I change...
 
 | ...this | here |
 |---------|------|
-| What Today suggests | `domain/Today.kt` |
+| What Today suggests | `learning` in `domain/Library.kt` |
 | Which sites are recognised | `domain/LinkKind.kt` (and the `CASE` in the migration's `export.sql`) |
 | Chords and grips | `domain/Chord.kt`, `domain/GuitarShape.kt` |
 | Colours of a world | `ui/theme/World.kt` |
 | A new instrument style | `InstrumentStyle`, then follow the compiler through the `when`s |
-| The database schema | `data/Entities.kt`, raise the version, add a `Migration`, commit the new file in `app/schemas` |
+| The database schema | `data/Entities.kt`, raise the version, add a migration and a case in `MigrationTest`, commit the new file in `app/schemas` |
 | The backup format | `data/Backup.kt` and [backup-format.md](backup-format.md); raise `VERSION` if old apps cannot read it |

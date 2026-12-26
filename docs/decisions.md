@@ -64,6 +64,13 @@ hand before a release, see [Testing](testing.md#by-hand).
 detekt 1.23 predates the Kotlin version used here. Version 2 supports it but is still an alpha at the time of writing. It
 runs only at build time, so the risk is a failed build, never a broken app.
 
+## No practice tracking
+
+Dacapo 1.0 logged when and how long a piece was practised, and derived its suggestions from that. Version 1.1 removed the
+log, the clock and every date from the app and from its database. An app for playing music does not have to keep accounts of it.
+
+**Price:** Today cannot know what has been neglected. It follows the order of the library, which is the user's own.
+
 ## The name
 
 Earlier apps were called Flyleaf, Octoquotes or Nusszopf: one tangible word. *Dacapo* is the instruction to start again from

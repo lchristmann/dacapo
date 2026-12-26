@@ -8,7 +8,6 @@ import com.lchristmann.dacapo.domain.Difficulty
 import com.lchristmann.dacapo.domain.InstrumentStyle
 import com.lchristmann.dacapo.domain.LinkKind
 import com.lchristmann.dacapo.domain.Status
-import java.time.Instant
 
 @Entity(tableName = "instruments")
 data class InstrumentEntity(
@@ -48,8 +47,7 @@ data class PieceEntity(
     val status: Status,
     val difficulty: Difficulty,
     val notes: String,
-    val position: Int,
-    val addedAt: Instant
+    val position: Int
 )
 
 @Entity(
@@ -63,18 +61,6 @@ data class LinkEntity(
     val url: String,
     val kind: LinkKind,
     val position: Int
-)
-
-@Entity(
-    tableName = "practice_sessions",
-    foreignKeys = [ForeignKey(PieceEntity::class, ["id"], ["pieceId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("pieceId")]
-)
-data class SessionEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val pieceId: Long,
-    val at: Instant,
-    val seconds: Long
 )
 
 @Entity(tableName = "setlists")

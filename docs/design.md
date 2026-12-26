@@ -16,8 +16,10 @@ dark setting.
 **One sign for progress.** A whole note is on the list, a half note is being learned, a quarter note can be played: the note
 fills up. The same drawing (`StatusNote`) is used everywhere and always has a text for screen readers.
 
-**Decoration has to say something.** The finger, the waveform and the note show the status. The stave on Today shows the week,
-one note per day, higher for longer. Days without practice stay empty; there are no streaks and no reproach.
+**Decoration has to say something.** The finger, the waveform and the note show the status.
+
+**No bookkeeping.** The app knows what you are learning, not when, how often or how long you practise. No clock, no log, no
+streaks, no reproach.
 
 **Edit where you look.** No mode and no management area. Status changes with one tap wherever a piece is shown in full, names
 save while typing, order changes by holding and dragging.

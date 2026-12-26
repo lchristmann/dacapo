@@ -19,7 +19,7 @@ import com.lchristmann.dacapo.ui.ShareKey
 class MainActivity : ComponentActivity() {
     private val factory = viewModelFactory {
         val container by lazy { (application as DacapoApp).container }
-        initializer { LibraryViewModel(container.repository, container.clock, container.scope) }
+        initializer { LibraryViewModel(container.repository, container.scope) }
         initializer { BackupViewModel(container.repository) }
     }
     private val library: LibraryViewModel by viewModels { factory }

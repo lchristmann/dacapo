@@ -36,18 +36,12 @@
     <string name="today_something_else">Something else</string>
     <string name="today_practise">Practise</string>
     <string name="today_learning">Also learning</string>
-    <string name="today_fading">Getting rusty</string>
     <string name="today_all_quiet">Nothing is waiting for you</string>
     <string name="today_all_quiet_hint">Mark a piece as “Learning” and it will show up here.</string>
-    <string name="today_week">This week: %1$d min</string>
-    <string name="today_week_empty">No notes on this week’s stave yet</string>
     <string name="welcome_title">What do you play?</string>
     <string name="welcome_hint">Add your first instrument, or bring your pieces back from a backup.</string>
     <string name="welcome_add">Add an instrument</string>
     <string name="welcome_restore">Restore a backup</string>
-    <string name="last_never">Not practised yet</string>
-    <string name="last_today">Practised today</string>
-    <string name="last_yesterday">Practised yesterday</string>
     <string name="instrument_new">New instrument</string>
     <string name="instrument_name">Name</string>
     <string name="instrument_create">Create</string>
@@ -72,17 +66,15 @@
     <string name="piece_link_add">Add a link</string>
     <string name="piece_link_invalid">Not a web address</string>
     <string name="piece_delete">Delete piece</string>
-    <string name="piece_delete_hint">“%1$s” and its practice history will be gone for good.</string>
+    <string name="piece_delete_hint">“%1$s” will be gone for good.</string>
     <string name="piece_discard">Discard your changes?</string>
     <string name="piece_discard_action">Discard</string>
-    <string name="piece_played">Just played it</string>
-    <string name="piece_history">Practised</string>
     <string name="piece_setlists">In setlists</string>
     <string name="capo">Capo %1$d</string>
     <string name="link_no_app">No app can open this link</string>
     <string name="practice_done">Done</string>
     <string name="practice_next">Next: %1$s</string>
-    <string name="practice_discard">Stop without saving</string>
+    <string name="practice_close">Close</string>
     <string name="practice_position">%1$d of %2$d</string>
     <string name="setlist_new">New setlist</string>
     <string name="setlist_name">Name of the setlist</string>
@@ -111,13 +103,5 @@
     <plurals name="pieces_count">
         <item quantity="one">%d piece</item>
         <item quantity="other">%d pieces</item>
-    </plurals>
-    <plurals name="last_days">
-        <item quantity="one">Practised %d day ago</item>
-        <item quantity="other">Practised %d days ago</item>
-    </plurals>
-    <plurals name="practised_times">
-        <item quantity="one">%d time</item>
-        <item quantity="other">%d times</item>
     </plurals>
 </resources>

@@ -9,7 +9,6 @@ import com.lchristmann.dacapo.domain.Piece
 import com.lchristmann.dacapo.domain.PieceLink
 import com.lchristmann.dacapo.domain.Status
 import com.lchristmann.dacapo.inMemoryDatabase
-import com.lchristmann.dacapo.now
 import com.lchristmann.dacapo.repositoryOn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -41,27 +40,23 @@ class LibraryRepositoryTest {
     private suspend fun titles() = library().instruments.single().collections.map { c -> c.pieces.map { it.title } }
 
     @Test
-    fun `new things go to the end and get the current time`() = runTest {
+    fun `new things go to the end`() = runTest {
         val collection = collection()
         add(collection, "One")
         add(collection, "Two")
         assertEquals(listOf(listOf("One", "Two")), titles())
-        assertEquals(now, library().placed.first().piece.addedAt)
     }
 
     @Test
-    fun `saving a piece again replaces its links but keeps place, date and history`() = runTest {
+    fun `saving a piece again replaces its links but keeps its place`() = runTest {
         val collection = collection()
         val id = repository.savePiece(Piece(0, collection, "One", links = listOf(PieceLink("https://a.org"))))
         add(collection, "Two")
-        repository.logPractice(id, 90)
         repository.savePiece(Piece(id, collection, "Uno", links = listOf(PieceLink("https://youtu.be/x"))))
 
         val piece = library().find(id)!!.piece
         assertEquals(listOf(listOf("Uno", "Two")), titles())
         assertEquals(listOf(PieceLink("https://youtu.be/x", LinkKind.VIDEO)), piece.links)
-        assertEquals(now, piece.addedAt)
-        assertEquals(90L, piece.sessions.single().seconds)
     }
 
     @Test
@@ -96,7 +91,6 @@ class LibraryRepositoryTest {
         val id = add(collection(), "One")
         val setlist = repository.addSetlist("Evening")
         repository.setSetlistPieces(setlist, listOf(id))
-        repository.logPractice(id, 60)
         repository.deleteInstrument(library().instruments.single().id)
         assertTrue(library().instruments.isEmpty())
         assertEquals(emptyList<Long>(), library().setlists.single().pieceIds)
@@ -144,10 +138,6 @@ class LibraryRepositoryTest {
             assertEquals(Status.WISHED, awaitItem().find(id)!!.piece.status)
             repository.setStatus(id, Status.PLAYABLE)
             assertEquals(Status.PLAYABLE, awaitItem().find(id)!!.piece.status)
-            val session = repository.logPractice(id, 60)
-            assertEquals(now, awaitItem().find(id)!!.piece.lastPractised)
-            repository.deleteSession(session)
-            assertEquals(null, awaitItem().find(id)!!.piece.lastPractised)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -158,7 +148,6 @@ class LibraryRepositoryTest {
         val one = repository.savePiece(Piece(0, collection, "One", "Artist", "Me", Status.LEARNING, notes = "capo: 3"))
         val two = repository.savePiece(Piece(0, collection, "Two", links = listOf(PieceLink("https://youtu.be/x"))))
         repository.setSetlistPieces(repository.addSetlist("Evening"), listOf(two, one))
-        repository.logPractice(one, 300)
         val backup = repository.exportBackup()
 
         repository.deleteInstrument(library().instruments.single().id)

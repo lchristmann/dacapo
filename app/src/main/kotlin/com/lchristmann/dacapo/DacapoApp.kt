@@ -12,10 +12,10 @@ import kotlinx.coroutines.SupervisorJob
 
 /** The object graph. It is small enough to be written down instead of generated, see docs/decisions.md. */
 class AppContainer(context: Context) {
-    val clock: Clock = Clock.systemDefaultZone()
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val repository: LibraryRepository by lazy {
-        LibraryRepository(Room.databaseBuilder(context, DacapoDatabase::class.java, "dacapo.db").build(), clock)
+        val database = Room.databaseBuilder(context, DacapoDatabase::class.java, "dacapo.db").build()
+        LibraryRepository(database, Clock.systemUTC())
     }
 }
 

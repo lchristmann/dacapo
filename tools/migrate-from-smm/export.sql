@@ -35,8 +35,7 @@ collection_pieces AS (
         'status', CASE p.status WHEN 'playable' THEN 'playable' WHEN 'practicing' THEN 'learning' ELSE 'wished' END,
         'difficulty', p.difficulty,
         'notes', replace(COALESCE(p.notes, ''), E'\r\n', E'\n'),
-        'links', COALESCE(l.links, '[]'::json),
-        'addedAt', to_char(COALESCE(p.created_at, now() AT TIME ZONE 'UTC'), 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+        'links', COALESCE(l.links, '[]'::json)
     ) ORDER BY p.sort, p.id) AS pieces
     FROM pieces p
     LEFT JOIN piece_links l ON l.piece_id = p.id
@@ -58,7 +57,7 @@ compilation_pieces AS (
 )
 SELECT json_build_object(
     'format', 'dacapo-backup',
-    'version', 1,
+    'version', 2,
     'exportedAt', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
     'instruments', COALESCE((
         SELECT json_agg(json_build_object(

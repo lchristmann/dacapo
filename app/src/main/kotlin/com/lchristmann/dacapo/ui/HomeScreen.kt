@@ -66,7 +66,6 @@ fun HomeScreen(library: Library, viewModel: LibraryViewModel, backup: BackupView
                 when (tab) {
                     Tab.TODAY -> TodayScreen(
                         library = library,
-                        viewModel = viewModel,
                         backup = backup,
                         open = open,
                         onAddInstrument = {

@@ -17,7 +17,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation3.runtime.NavKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.lchristmann.dacapo.clock
 import com.lchristmann.dacapo.domain.InstrumentStyle
 import com.lchristmann.dacapo.domain.Library
 import com.lchristmann.dacapo.domain.LinkKind
@@ -47,7 +46,7 @@ class AppJourneyTest {
 
     private val database = inMemoryDatabase()
     private val repository = repositoryOn(database)
-    private val viewModel by lazy { LibraryViewModel(repository, clock, CoroutineScope(Dispatchers.Main.immediate)) }
+    private val viewModel by lazy { LibraryViewModel(repository, CoroutineScope(Dispatchers.Main.immediate)) }
     private var left = false
 
     @After
@@ -124,23 +123,40 @@ class AppJourneyTest {
     @Test
     fun `practising the suggestion of the day`() {
         start { samplePieces() }
-        compose.onNodeWithText("Not practised yet").assertIsDisplayed()
         tap("Practise")
         compose.onNodeWithText("Capo 4").assertIsDisplayed()
         tap("Can play it")
         waitFor { find("Shadow of the Day").status == Status.PLAYABLE }
         tap("Done")
-        waitFor { find("Shadow of the Day").sessions.size == 1 }
+        compose.waitForIdle()
         compose.onNodeWithText("Nothing is waiting for you").assertIsDisplayed()
     }
 
     @Test
-    fun `stopping without saving leaves no trace`() {
+    fun `practising leaves no trace`() {
         start { samplePieces() }
+        val before = library()
         tap("Practise")
-        tapIcon("Stop without saving")
+        tap("Done")
         compose.waitForIdle()
-        assertTrue(find("Shadow of the Day").sessions.isEmpty())
+        tap("Practise")
+        tapIcon("Close")
+        compose.waitForIdle()
+        assertEquals(before, library())
+    }
+
+    @Test
+    fun `skipping the suggestion walks through what is being learned`() {
+        start {
+            samplePieces()
+            repository.setStatus(find("Misty Mountains").id, Status.LEARNING)
+        }
+        tap("Something else")
+        compose.waitForIdle()
+        tap("Practise")
+        compose.waitForIdle()
+        compose.onNodeWithText("Capo 4").assertDoesNotExist()
+        compose.onNodeWithText("Misty Mountains").assertIsDisplayed()
     }
 
     @Test
@@ -149,8 +165,6 @@ class AppJourneyTest {
         tapIcon("Search")
         type("Title, artist, chord, anything", "mist")
         tap("Misty Mountains")
-        tap("Just played it")
-        waitFor { find("Misty Mountains").sessions.size == 1 }
         tapIcon("Edit")
         type("Arranged by", "Me")
         tap("Save")
@@ -197,14 +211,14 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `playing several pieces in a row logs each of them`() {
+    fun `playing several pieces in a row`() {
         start(PracticeKey(listOf(1, 2))) { samplePieces() }
         compose.onNodeWithText("1 of 2").assertIsDisplayed()
         tap("Next: Misty Mountains")
         compose.waitForIdle()
         compose.onNodeWithText("2 of 2").assertIsDisplayed()
         tap("Done")
-        waitFor { library().placed.all { it.piece.sessions.size == 1 } }
+        compose.waitForIdle()
         assertTrue(left)
     }
 
