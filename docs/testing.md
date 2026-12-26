@@ -33,5 +33,6 @@ Before a release, on a device or emulator, with the signed and minified APK:
 ## Pitfalls
 
 - **Waiting in Compose tests:** `waitUntil` does not move Robolectric's main looper, but answers from the database arrive
-  through it. Use `waitFor` in `AppJourneyTest`, which does. Without it, tests hang now and then.
+  through it. And a change in the database is not yet a change on the screen. `waitFor` in `AppJourneyTest` takes care of
+  both; without it, tests fail now and then, preferably on slow machines.
 - **Android version:** Robolectric is pinned to API 36 in `robolectric.properties`, as it does not support the target API yet.

@@ -47,6 +47,7 @@ class AppJourneyTest {
 
     private val database = inMemoryDatabase()
     private val repository = repositoryOn(database)
+    private val viewModel by lazy { LibraryViewModel(repository, clock, CoroutineScope(Dispatchers.Main.immediate)) }
     private var left = false
 
     @After
@@ -54,10 +55,9 @@ class AppJourneyTest {
 
     private fun start(key: NavKey = HomeKey, prepare: suspend () -> Unit = {}) {
         runBlocking { prepare() }
-        val viewModel = LibraryViewModel(repository, clock, CoroutineScope(Dispatchers.Main.immediate))
         val backup = BackupViewModel(repository)
         compose.setContent { DacapoNavigation(viewModel, backup, key, onLeave = { left = true }) }
-        waitFor { viewModel.library.value != null }
+        waitFor { true }
     }
 
     private suspend fun samplePieces() {
@@ -80,11 +80,14 @@ class AppJourneyTest {
 
     private fun find(title: String) = library().placed.first { it.piece.title == title }.piece
 
-    /** Robolectric's main looper only moves when told to, and answers of the database arrive through it. */
+    /**
+     * Waits for the database to fulfil [condition] and for the screen to have received that very state. Robolectric's
+     * main looper only moves when told to, and what the database answers arrives through it.
+     */
     private fun waitFor(condition: () -> Boolean) {
         compose.waitUntil(TIMEOUT) {
             shadowOf(Looper.getMainLooper()).idle()
-            condition()
+            condition() && viewModel.library.value == library()
         }
         compose.waitForIdle()
     }
@@ -104,7 +107,7 @@ class AppJourneyTest {
         type("Name", "Klavier")
         compose.onNodeWithText("Keys").assertIsSelected()
         tap("Create")
-        waitFor { library().instruments.isNotEmpty() }
+        waitFor { library().instruments.any { it.collections.isNotEmpty() } }
         compose.onNodeWithText("Nothing here yet").assertIsDisplayed()
 
         tapIcon("Add a piece")
