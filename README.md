@@ -1,6 +1,7 @@
 # Dacapo <!-- omit in toc -->
 
 [![CI](https://github.com/lchristmann/dacapo/actions/workflows/ci.yml/badge.svg)](https://github.com/lchristmann/dacapo/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lchristmann/dacapo)](https://github.com/lchristmann/dacapo/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![Android](https://img.shields.io/badge/Android-8.0+-34A853?logo=android&logoColor=white)
@@ -184,7 +185,10 @@ What is tested how, and what is not: [docs/testing.md](docs/testing.md).
 
 ## Getting started
 
-You need JDK 21 and the Android SDK; Android Studio brings both.
+**To use the app**, download the APK from the [latest release](https://github.com/lchristmann/dacapo/releases/latest) on your
+phone and open it. It needs Android 8.0 or newer.
+
+**To build it yourself**, you need JDK 21 and the Android SDK; Android Studio brings both.
 
 ```shell
 git clone https://github.com/lchristmann/dacapo.git && cd dacapo
